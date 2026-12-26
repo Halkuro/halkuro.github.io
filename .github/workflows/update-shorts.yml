@@ -52,10 +52,19 @@ jobs:
           def clean_summary(raw):
               if not raw:
                   return "Latest upload automatically synced from @Halkuro on YouTube."
-              s = re.sub(r"#\S+", "", raw).strip()
+              # Strip promo footer & URLs so card descriptions stay clean
+              lines = []
+              for line in raw.splitlines():
+                  low = line.lower()
+                  if "halkuro.github.io" in low or "official mini-game" in low or "drop your high score" in low:
+                      continue
+                  lines.append(line)
+              s = " ".join(lines)
+              s = re.sub(r"https?://\S+", "", s)
+              s = re.sub(r"#\S+", "", s).strip()
               s = re.sub(r"\s+", " ", s)
               if len(s) < 12:
-                  return "Latest upload automatically synced from @Halkuro on YouTube."
+                  return "Latest animated short automatically synced from @Halkuro on YouTube."
               return s[:135] + ("…" if len(s) > 135 else "")
 
           items = []
