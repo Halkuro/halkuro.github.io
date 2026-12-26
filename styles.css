@@ -609,7 +609,7 @@ code, .mono { font-family: var(--font-mono); }
   position: absolute;
   top: 32px;
   bottom: 10px;
-  left: 84px;
+  left: 76px;
   width: 2px;
   background: #fff;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
@@ -617,8 +617,8 @@ code, .mono { font-family: var(--font-mono); }
   animation: sweep 7s linear infinite;
 }
 @keyframes sweep {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(310px); }
+  0% { left: 76px; }
+  100% { left: calc(100% - 14px); }
 }
 
 /* Metrics */
@@ -705,6 +705,58 @@ code, .mono { font-family: var(--font-mono); }
   color: var(--emerald);
   border: 1px solid rgba(52, 211, 153, 0.3);
 }
+
+/* Light-mode contrast polish */
+[data-theme="light"] .brand-tag,
+[data-theme="light"] .stage-pill,
+[data-theme="light"] .status-now {
+  background: rgba(107, 70, 255, 0.12);
+  color: var(--violet-deep);
+  border-color: rgba(107, 70, 255, 0.25);
+}
+[data-theme="light"] .verified-chip,
+[data-theme="light"] .status-done,
+[data-theme="light"] .output-status {
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+/* Auto-Sync Status Pill above Shorts Catalog */
+.catalog-sync-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+.sync-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+[data-theme="light"] .sync-link { color: var(--violet-deep); }
+.sync-link:hover { text-decoration: underline; }
 
 /* Shorts Catalog */
 .catalog-controls {
