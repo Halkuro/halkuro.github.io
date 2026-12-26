@@ -715,6 +715,22 @@
     sections.forEach((s) => navIo.observe(s));
   }
 
+  /* Arcade Tab Switcher (Shorts Rush | Hide The Phone) */
+  const rushCabinet = $("#gameCabinet");
+  const phoneCabinet = $("#phoneCabinet");
+  $$("[data-game-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.gameTab;
+      $$("[data-game-tab]").forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      rushCabinet?.classList.toggle("hidden", target !== "rush");
+      phoneCabinet?.classList.toggle("hidden", target !== "phone");
+    });
+  });
+
   /* Dynamic Footer Year */
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
