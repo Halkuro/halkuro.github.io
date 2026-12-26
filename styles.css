@@ -1485,14 +1485,20 @@ code, .mono { font-family: var(--font-mono); }
   color: var(--text-subtle);
 }
 
-/* Responsive tweaks for compact mobile game overlay */
+/* Responsive tweaks for compact tablet & mobile game overlay */
+@media (max-width: 860px) {
+  .game-stage-wrap { aspect-ratio: auto; min-height: 340px; display: grid; place-items: center; }
+  #halkuroGameCanvas { height: auto; max-height: 100%; aspect-ratio: 960 / 500; }
+  .game-overlay { padding: 12px; overflow-y: auto; }
+  .overlay-card { padding: 14px 16px; }
+  .avatar-preview-ring { width: 64px; height: 64px; margin-bottom: 6px; }
+  .overlay-card h3 { font-size: 1.12rem; }
+  .overlay-card p { font-size: 0.8rem; margin-bottom: 10px; }
+  .controls-legend { gap: 6px; margin-bottom: 10px; font-size: 0.68rem; }
+}
 @media (max-width: 600px) {
   .game-cabinet { padding: 12px; }
   .hud-zone { display: none; }
-  .overlay-card { padding: 16px 16px; }
-  .avatar-preview-ring { width: 64px; height: 64px; margin-bottom: 6px; }
-  .overlay-card h3 { font-size: 1.1rem; }
-  .overlay-card p { font-size: 0.78rem; margin-bottom: 10px; }
   .controls-legend { display: none; }
 }
 
