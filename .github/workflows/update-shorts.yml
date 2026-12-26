@@ -56,7 +56,7 @@ jobs:
               lines = []
               for line in raw.splitlines():
                   low = line.lower()
-                  if "halkuro.github.io" in low or "official mini-game" in low or "drop your high score" in low:
+                  if any(k in low for k in ("halkuro.github.io", "official mini-game", "drop your high score", "related keywords", "keywords:", "tags:", "subscribe")):
                       continue
                   lines.append(line)
               s = " ".join(lines)
