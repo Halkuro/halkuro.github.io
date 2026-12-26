@@ -40,11 +40,19 @@
   const H = 500;
   const GROUND_Y = 412;
 
-  /* Persistent settings */
+  /* Persistent settings (wrapped safely for strict privacy/private modes) */
   const STORAGE_BEST = "halkuro_rush_best";
   const STORAGE_MUTE = "halkuro_rush_mute";
-  let bestScore = Number(localStorage.getItem(STORAGE_BEST) || 0);
-  let muted = localStorage.getItem(STORAGE_MUTE) === "1";
+  const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  let bestScore = Number(safeGet(STORAGE_BEST) || 0);
+  let muted = safeGet(STORAGE_MUTE) === "1";
+
+  /* Crisp DPR scaling on Retina / high-DPI phones */
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   bestEl.textContent = String(bestScore);
   updateMuteUI();
@@ -145,7 +153,7 @@
   }
 
   /* Game State */
-  let state = "menu"; // menu | playing | over
+  let state = "menu"; // menu | playing | paused | over
   let score = 0;
   let speed = 390;
   let combo = 1;
@@ -738,7 +746,7 @@
     isNewBest = finalInt > bestScore;
     if (isNewBest) {
       bestScore = finalInt;
-      localStorage.setItem(STORAGE_BEST, String(bestScore));
+      safeSet(STORAGE_BEST, String(bestScore));
     }
     finalScoreEl.textContent = String(finalInt);
     finalBestEl.textContent = String(bestScore);
@@ -1156,6 +1164,19 @@
       ctx.fillRect(0, 0, W, H);
     }
 
+    // Crisp Pause overlay
+    if (state === "paused") {
+      ctx.fillStyle = "rgba(6,7,12,0.55)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 38px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PAUSED", W / 2, H / 2 - 8);
+      ctx.font = "600 16px system-ui, sans-serif";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("Press P, Space, or Tap to Resume", W / 2, H / 2 + 24);
+    }
+
     ctx.restore();
   }
 
@@ -1234,15 +1255,34 @@
   startBtn?.addEventListener("click", startGame);
   restartBtn?.addEventListener("click", startGame);
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state === "playing") {
+      state = "paused";
+      addPopup(W / 2, H / 2 - 20, "PAUSED — PRESS P", "#ffffff");
+    }
+  });
+
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
+    if (e.code === "KeyP" && (state === "playing" || state === "paused")) {
+      e.preventDefault();
+      state = state === "playing" ? "paused" : "playing";
+      if (state === "paused") addPopup(W / 2, H / 2 - 20, "PAUSED — PRESS P", "#ffffff");
+      return;
+    }
+
     if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
-      if (state === "playing" || state === "over" && e.code === "Space") {
+      if (state === "playing") {
         e.preventDefault();
-        if (state === "over") startGame();
-        else doJump();
+        doJump();
+      } else if (state === "paused" && e.code === "Space") {
+        e.preventDefault();
+        state = "playing";
+      } else if (state === "over" && e.code === "Space") {
+        e.preventDefault();
+        startGame();
       }
     } else if (e.code === "ArrowDown" || e.code === "KeyS") {
       if (state === "playing") { e.preventDefault(); setDuck(true); }
@@ -1257,6 +1297,7 @@
 
   /* Canvas touch/click controls */
   canvas.addEventListener("pointerdown", (e) => {
+    if (state === "paused") { state = "playing"; return; }
     if (state !== "playing") return;
     touchStartY = e.clientY;
     doJump();
@@ -1289,7 +1330,7 @@
   }
   muteBtn?.addEventListener("click", () => {
     muted = !muted;
-    localStorage.setItem(STORAGE_MUTE, muted ? "1" : "0");
+    safeSet(STORAGE_MUTE, muted ? "1" : "0");
     updateMuteUI();
   });
 
