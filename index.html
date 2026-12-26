@@ -243,25 +243,32 @@
             <span class="metric-note">Since August 2026</span>
           </div>
           <div class="metric-card">
-            <span class="metric-num" data-count="1" data-suffix=" Game">1 Game</span>
-            <span class="metric-label">Playable Shorts Rush</span>
-            <span class="metric-note">Built right into this site</span>
+            <span class="metric-num" data-count="2" data-suffix=" Games">2 Games</span>
+            <span class="metric-label">Interactive Arcade</span>
+            <span class="metric-note">Shorts Rush + Hide The Phone</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Playable Game Arcade -->
+    <!-- Playable 2-Game Arcade -->
     <section class="section section-tinted" id="game">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">PLAYABLE MINI-GAME · FOR ENTERTAINMENT</span>
-          <h2 class="section-title">Halkuro: <span class="gradient-text">Shorts Rush</span></h2>
+          <span class="section-kicker">2 PLAYABLE GAMES · CHALLENGES &amp; LEVELS</span>
+          <h2 class="section-title">Halkuro <span class="gradient-text">Arcade Hub</span></h2>
           <p class="section-desc">
-            Play as the monochrome <strong>@Halkuro</strong> avatar straight from your YouTube profile pic! Dodge Mom Phone Checks, Pop Quizzes, Locked Doors &amp; Grandpa’s Bag—grab A+ grades, unleash <strong>Sigma Dash</strong>, and flex your high score in the comments.
+            Switch between <strong>Halkuro: Shorts Rush</strong> (with levels, challenges &amp; unlockable skins) and our brand-new 2 AM stealth game, <strong>Halkuro: Hide The Phone</strong>!
           </p>
         </div>
 
+        <!-- Game Switcher Tabs -->
+        <div class="arcade-tabs reveal" role="tablist" aria-label="Choose a Halkuro game">
+          <button type="button" class="arcade-tab active" data-game-tab="rush" role="tab" aria-selected="true">🏃 Shorts Rush (Jump + Challenges)</button>
+          <button type="button" class="arcade-tab" data-game-tab="phone" role="tab" aria-selected="false">📱 Hide The Phone (NEW · 2 AM Stealth)</button>
+        </div>
+
+        <!-- GAME 1: Upgraded Shorts Rush (Jump Game + Levels + Challenges + Skins) -->
         <div class="game-cabinet glass-card reveal" id="gameCabinet">
           <div class="game-hud">
             <div class="hud-stats">
@@ -270,39 +277,40 @@
               <div class="hud-pill"><span class="hud-lbl">COMBO</span><strong class="mono hud-accent" id="gameCombo">x1</strong></div>
               <div class="hud-pill hud-zone"><span class="hud-lbl">ZONE</span><strong id="gameZone">School Hallway</strong></div>
             </div>
-
             <div class="hud-right">
-              <div class="dash-meter" title="Fill by grabbing views &amp; A+ grades, then press Shift or tap Dash!">
-                <div class="dash-meta">
-                  <span>SIGMA DASH</span>
-                  <span class="mono" id="gameDashReady">55%</span>
-                </div>
+              <div class="dash-meter">
+                <div class="dash-meta"><span>SIGMA DASH</span><span class="mono" id="gameDashReady">55%</span></div>
                 <div class="dash-track"><div class="dash-fill" id="gameDashFill" style="width: 55%;"></div></div>
               </div>
+              <button type="button" class="btn btn-secondary btn-sm game-util-btn" id="gamePauseBtn">PAUSE</button>
               <button type="button" class="btn btn-secondary btn-sm game-util-btn" id="gameMuteBtn" aria-pressed="true">SFX: ON</button>
               <button type="button" class="btn btn-secondary btn-sm game-util-btn" id="gameFullscreenBtn" title="Toggle Fullscreen">⛶</button>
             </div>
           </div>
 
           <div class="game-stage-wrap">
-            <canvas id="halkuroGameCanvas" width="960" height="500" aria-label="Halkuro Shorts Rush playable arcade game"></canvas>
+            <canvas id="halkuroGameCanvas" width="960" height="500" aria-label="Halkuro Shorts Rush playable jump game"></canvas>
 
-            <!-- Start Overlay -->
             <div class="game-overlay" id="gameStartOverlay">
-              <div class="overlay-card">
+              <div class="overlay-card overlay-wide">
                 <canvas class="avatar-preview-ring" id="gameAvatarPreview" width="120" height="120" aria-label="Halkuro avatar preview"></canvas>
                 <h3>HALKURO: SHORTS RUSH</h3>
-                <p>Jump over Pop Quizzes, duck under Mom Checks, collect A+ grades &amp; smash chaos with <strong>Sigma Dash</strong>.</p>
-                <div class="controls-legend">
-                  <span><kbd>Space</kbd> / <kbd>↑</kbd> / Tap = Jump ×2</span>
-                  <span><kbd>↓</kbd> / <kbd>S</kbd> = Duck / Fast-Fall</span>
-                  <span><kbd>Shift</kbd> / <kbd>D</kbd> = Sigma Dash</span>
+                <div class="diff-selector" role="group" aria-label="Select Shorts Rush difficulty">
+                  <button type="button" class="diff-pill diff-easy" data-rush-diff="easy" aria-pressed="false">EASY</button>
+                  <button type="button" class="diff-pill diff-medium active" data-rush-diff="medium" aria-pressed="true">MEDIUM</button>
+                  <button type="button" class="diff-pill diff-hard" data-rush-diff="hard" aria-pressed="false">HARD</button>
+                  <button type="button" class="diff-pill diff-sigma" data-rush-diff="sigma" aria-pressed="false">SIGMA</button>
                 </div>
-                <button type="button" class="btn btn-primary btn-lg" id="gameStartBtn">▶ Start Playing</button>
+                <p class="diff-desc" id="rushDiffDesc">Classic Halkuro speed · Balanced chaos (×1.3)</p>
+                <div class="skin-selector" aria-label="Unlockable avatar skins">
+                  <button type="button" class="skin-pill active" data-rush-skin="classic">🖤 Classic</button>
+                  <button type="button" class="skin-pill locked" data-rush-skin="cyan" disabled>🔒 Cyan Aura (Hard 450)</button>
+                  <button type="button" class="skin-pill locked" data-rush-skin="gold" disabled>🔒 Golden Shades (Sigma 300)</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-lg" id="gameStartBtn">▶ Start Run</button>
               </div>
             </div>
 
-            <!-- Game Over Overlay -->
             <div class="game-overlay hidden" id="gameOverOverlay">
               <div class="overlay-card">
                 <span class="new-best-badge hidden" id="newBestBadge">🏆 NEW HIGH SCORE!</span>
@@ -311,22 +319,99 @@
                 <div class="over-stats">
                   <div><span class="hud-lbl">SCORE</span><strong class="mono" id="finalScore">0</strong></div>
                   <div><span class="hud-lbl">BEST</span><strong class="mono" id="finalBest">0</strong></div>
-                  <div><span class="hud-lbl">RANK</span><strong id="finalRank">First Draft</strong></div>
+                  <div><span class="hud-lbl">RANK</span><strong id="finalRank">MEDIUM</strong></div>
                 </div>
                 <div class="over-actions">
                   <button type="button" class="btn btn-primary" id="gameRestartBtn">↻ Play Again</button>
+                  <button type="button" class="btn btn-secondary" id="gameChangeDiffBtn">Change Level</button>
                   <button type="button" class="btn btn-secondary" id="gameShareBtn">Copy Score to Flex</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="game-touch-bar" aria-label="On-screen game controls">
+          <div class="game-touch-bar" aria-label="On-screen Shorts Rush controls">
             <button type="button" class="touch-btn" id="touchDuckBtn">▼ DUCK</button>
             <button type="button" class="touch-btn touch-dash" id="touchDashBtn">⚡ DASH</button>
             <button type="button" class="touch-btn touch-jump" id="touchJumpBtn">▲ JUMP</button>
           </div>
-          <p class="game-disclaimer">Just for fun &amp; entertainment—scores save locally in your browser only. Works smoothly on desktop &amp; mobile!</p>
+
+          <div class="challenges-section">
+            <div class="challenges-head">
+              <span class="section-kicker" style="margin:0;">CHALLENGE TRAP — CAN YOU UNLOCK ALL 6?</span>
+            </div>
+            <div class="challenges-grid" id="rushChallengesList"></div>
+          </div>
+        </div>
+
+        <!-- GAME 2: Brand-New Halkuro: Hide The Phone (2 AM Stealth) -->
+        <div class="game-cabinet glass-card hidden" id="phoneCabinet">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <div class="hud-pill"><span class="hud-lbl">VIEWS</span><strong class="mono" id="phoneScore">0</strong></div>
+              <div class="hud-pill"><span class="hud-lbl">BEST</span><strong class="mono" id="phoneBest">0</strong></div>
+              <div class="hud-pill"><span class="hud-lbl">CLOCK</span><strong class="mono hud-accent" id="phoneClock">2:00 AM</strong></div>
+              <div class="hud-pill"><span class="hud-lbl">CLUTCH</span><strong class="mono" id="phoneStreak">0×</strong></div>
+              <div class="hud-pill"><span class="hud-lbl">LIVES</span><strong id="phoneLives">❤️❤️❤️</strong></div>
+            </div>
+            <div class="hud-right">
+              <div class="xp-meter">
+                <div class="dash-meta"><span>STAY AWAKE</span><span>DON'T SLEEP!</span></div>
+                <div class="dash-track"><div class="xp-fill" id="phoneSleepFill" style="width: 100%;"></div></div>
+              </div>
+              <div class="dash-meter">
+                <div class="dash-meta"><span>MOM DANGER</span><span id="phoneStatusText">SAFE</span></div>
+                <div class="dash-track"><div class="danger-fill" id="phoneDangerFill" style="width: 8%;"></div></div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm game-util-btn" id="phoneMuteBtn">SFX: ON</button>
+            </div>
+          </div>
+
+          <div class="game-stage-wrap">
+            <canvas id="phoneGameCanvas" width="960" height="500" aria-label="Halkuro Hide The Phone 2 AM stealth game"></canvas>
+
+            <div class="game-overlay" id="phoneStartOverlay">
+              <div class="overlay-card overlay-wide">
+                <h3>📱 HIDE THE PHONE (2:00 AM)</h3>
+                <p><strong>HOLD</strong> to scroll Shorts &amp; farm Views. <strong>RELEASE</strong> to dive under the blanket the split-second Mom checks the door—watch out for fake-outs!</p>
+                <div class="diff-selector" role="group" aria-label="Select night difficulty">
+                  <button type="button" class="diff-pill diff-easy" data-phone-diff="easy" aria-pressed="false">EASY</button>
+                  <button type="button" class="diff-pill diff-medium active" data-phone-diff="medium" aria-pressed="true">MEDIUM</button>
+                  <button type="button" class="diff-pill diff-hard" data-phone-diff="hard" aria-pressed="false">HARD</button>
+                  <button type="button" class="diff-pill diff-sigma" data-phone-diff="sigma" aria-pressed="false">SIGMA</button>
+                </div>
+                <p class="diff-desc" id="phoneDiffDesc">3 Lives · Tricky fake-outs · Faster Mom checks (×1.4)</p>
+                <div class="controls-legend">
+                  <span>Hold <kbd>Space</kbd> / Touch = Scroll Shorts</span>
+                  <span>Release = Fake Sleep!</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-lg" id="phoneStartBtn">▶ Start 2:00 AM Night</button>
+              </div>
+            </div>
+
+            <div class="game-overlay hidden" id="phoneOverOverlay">
+              <div class="overlay-card">
+                <span class="new-best-badge hidden" id="phoneNewBestBadge">🏆 NEW HIGH SCORE!</span>
+                <h3>GROUNDED!</h3>
+                <p class="death-line" id="phoneDeathLine">Mom saw the phone glow!</p>
+                <div class="over-stats">
+                  <div><span class="hud-lbl">VIEWS</span><strong class="mono" id="phoneFinalScore">0</strong></div>
+                  <div><span class="hud-lbl">BEST</span><strong class="mono" id="phoneFinalBest">0</strong></div>
+                  <div><span class="hud-lbl">SURVIVED</span><strong id="phoneFinalClock">2:15 AM</strong></div>
+                </div>
+                <div class="over-actions">
+                  <button type="button" class="btn btn-primary" id="phoneRestartBtn">↻ Try Another Night</button>
+                  <button type="button" class="btn btn-secondary" id="phoneSwitchDiffBtn">Change Night</button>
+                  <button type="button" class="btn btn-secondary" id="phoneShareBtn">Copy Score to Flex</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-touch-bar game-touch-1">
+            <button type="button" class="touch-btn phone-scroll-btn" id="phoneScrollBtn">HOLD TO SCROLL SHORTS</button>
+          </div>
+          <p class="game-disclaimer">Don't hide forever—if your Stay Awake bar empties, you'll fall asleep! Just for entertainment.</p>
         </div>
       </div>
     </section>
@@ -636,11 +721,11 @@
 
           <div class="roadmap-card glass-card active-phase">
             <div class="rm-top">
-              <span class="rm-ver mono">v2.0</span>
+              <span class="rm-ver mono">v2.5</span>
               <span class="rm-status status-done">LIVE</span>
             </div>
-            <h3>Halkuro: Shorts Rush Game</h3>
-            <p>Playable browser arcade game starring the monochrome <strong>@Halkuro</strong> avatar—ready to link straight in your video descriptions!</p>
+            <h3>2-Game Arcade Hub</h3>
+            <p><strong>Shorts Rush</strong> (4 levels + 6 Challenges + unlockable skins) AND <strong>Hide The Phone</strong> 2 AM stealth game starring <strong>@Halkuro</strong>!</p>
           </div>
         </div>
       </div>
@@ -760,11 +845,11 @@
 
           <div class="faq-item">
             <button class="faq-q" type="button" aria-expanded="false">
-              <span>Is there a Halkuro game I can play?</span>
+              <span>What games can I play on this site?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a">
-              <p>Yes! Scroll up to <a href="#game" style="color: var(--cyan); text-decoration: underline;">Halkuro: Shorts Rush</a> to play as the monochrome @Halkuro avatar on PC or mobile—dodge Mom Checks &amp; Pop Quizzes, unlock Sigma Dash, and copy your high score into the YouTube comments!</p>
+              <p>Two full games! Scroll to the <a href="#game" style="color: var(--cyan); text-decoration: underline;">Halkuro Arcade Hub</a> to play <strong>Shorts Rush</strong> (jump runner with Easy/Medium/Hard/Sigma modes, 6 Challenges &amp; unlockable skins) and <strong>Hide The Phone</strong> (2 AM Mom stealth reaction game with fake-outs)!</p>
             </div>
           </div>
         </div>
@@ -868,5 +953,6 @@
 
   <script src="script.js"></script>
   <script src="game.js"></script>
+  <script src="phone-game.js"></script>
 </body>
 </html>
