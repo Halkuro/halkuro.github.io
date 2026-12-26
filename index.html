@@ -419,6 +419,14 @@
           </p>
         </div>
 
+        <div class="catalog-sync-bar reveal">
+          <span class="sync-pill" id="shortsSyncStatus">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="shortsSyncText">Showing curated @Halkuro Shorts (auto-sync ready)</span>
+          </span>
+          <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer" class="sync-link">Open full feed →</a>
+        </div>
+
         <div class="catalog-controls reveal">
           <div class="filter-pills" role="tablist" aria-label="Filter shorts by series">
             <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
@@ -585,12 +593,12 @@
           <div class="spec-card glass-card">
             <span class="spec-label">AUDIENCE SAFETY</span>
             <strong class="spec-val">Zero-Tracker Site</strong>
-            <p>This website uses zero analytics cookies, zero external ad scripts, and stores only your light/dark theme preference locally.</p>
+            <p>Zero analytics cookies or ad scripts—only your theme and high score stay locally in your browser.</p>
           </div>
           <div class="spec-card glass-card">
-            <span class="spec-label">CREATOR PRIVACY</span>
-            <strong class="spec-val">Handle-Only Brand</strong>
-            <p>Operates cleanly as <code>@Halkuro</code>—protecting the creator’s personal identity while building a recognizable studio.</p>
+            <span class="spec-label">AUTO-UPDATES</span>
+            <strong class="spec-val">Live YouTube Sync</strong>
+            <p>A scheduled workflow checks <code>@Halkuro</code>’s public YouTube feed every 6 hours and updates the Shorts catalog automatically.</p>
           </div>
         </div>
       </div>
@@ -848,7 +856,7 @@
           <div><span class="spec-label">CHANNEL</span><strong>@Halkuro</strong></div>
         </div>
         <div class="modal-actions">
-          <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch on @Halkuro Shorts</a>
+          <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modalWatchBtn">Watch on @Halkuro Shorts</a>
           <button type="button" class="btn btn-secondary" id="modalCloseBtn">Close</button>
         </div>
       </div>
