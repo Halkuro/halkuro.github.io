@@ -1,0 +1,118 @@
+name: Auto-Update @Halkuro Shorts
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-shorts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest @Halkuro YouTube RSS feed
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+
+          CHANNEL_ID = "UCyGb_LYiDP2VOvaZ2BsiP0w"
+          FEED_URL = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
+          OUT_FILE = "shorts-data.json"
+
+          req = urllib.request.Request(FEED_URL, headers={"User-Agent": "HalkuroSiteSync/1.0"})
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              xml_bytes = resp.read()
+
+          ns = {
+              "atom": "http://www.w3.org/2005/Atom",
+              "yt": "http://www.youtube.com/xml/schemas/2015",
+              "media": "http://search.yahoo.com/mrss/",
+          }
+
+          root = ET.fromstring(xml_bytes)
+          entries = root.findall("atom:entry", ns)
+
+          def clean_title(raw):
+              # Strip trailing hashtags for clean website display
+              t = re.sub(r"(\s+#\S+)+$", "", raw.strip())
+              t = re.sub(r"#\S+", "", t).strip()
+              t = re.sub(r"\s{2,}", " ", t)
+              return t or raw.strip()
+
+          def clean_summary(raw):
+              if not raw:
+                  return "Latest upload automatically synced from @Halkuro on YouTube."
+              s = re.sub(r"#\S+", "", raw).strip()
+              s = re.sub(r"\s+", " ", s)
+              if len(s) < 12:
+                  return "Latest upload automatically synced from @Halkuro on YouTube."
+              return s[:135] + ("…" if len(s) > 135 else "")
+
+          items = []
+          for entry in entries[:12]:
+              vid_el = entry.find("yt:videoId", ns)
+              title_el = entry.find("atom:title", ns)
+              link_el = entry.find("atom:link", ns)
+              pub_el = entry.find("atom:published", ns)
+              desc_el = entry.find("media:group/media:description", ns)
+
+              if vid_el is None or title_el is None:
+                  continue
+              vid = (vid_el.text or "").strip()
+              href = (link_el.attrib.get("href") if link_el is not None else "") or f"https://www.youtube.com/watch?v={vid}"
+              items.append({
+                  "id": vid,
+                  "title": clean_title(title_el.text or ""),
+                  "url": href,
+                  "publishedAt": (pub_el.text or "").strip() if pub_el is not None else "",
+                  "summary": clean_summary(desc_el.text if desc_el is not None else ""),
+              })
+
+          if not items:
+              raise SystemExit("No entries returned from YouTube feed; keeping existing shorts-data.json")
+
+          old_items = None
+          if os.path.exists(OUT_FILE):
+              try:
+                  with open(OUT_FILE, "r", encoding="utf-8") as f:
+                      old_items = json.load(f).get("items")
+              except Exception:
+                  old_items = None
+
+          if old_items == items:
+              print("No new Shorts changes detected.")
+              raise SystemExit(0)
+
+          payload = {
+              "channelHandle": "@Halkuro",
+              "channelId": CHANNEL_ID,
+              "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "items": items,
+          }
+          with open(OUT_FILE, "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          print(f"Updated {OUT_FILE} with {len(items)} videos.")
+          PY
+
+      - name: Commit updated shorts-data.json if changed
+        run: |
+          if git diff --quiet shorts-data.json; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shorts-data.json
+          git commit -m "chore: auto-sync latest @Halkuro Shorts"
+          git push
