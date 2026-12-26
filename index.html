@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halkuro — Animated Shorts &amp; Digital Storytelling Studio</title>
+  <meta name="description" content="Official studio site for Halkuro (@Halkuro). Explore animated comedy shorts, wild history stories, Roblox storytelling, and the 6-stage production pipeline behind every video." />
+  <meta property="og:title" content="Halkuro — Animated Shorts &amp; Storytelling Studio" />
+  <meta property="og:description" content="School &amp; exam comedy, family chaos, bizarre history, and Roblox shorts—engineered frame by frame." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090a0f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230e1017'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M19 18v28M19 32h16M35 18v10M35 28l11 6-11 6v6' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Halkuro Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <defs>
+              <linearGradient id="navLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8b6dff" />
+                <stop offset="100%" stop-color="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="rgba(124,92,255,0.12)" stroke="url(#navLogoGrad)" stroke-width="3.5" />
+            <path d="M19 19v26M19 32h14M33 19v8M33 27l12 5-12 5v8" fill="none" stroke="url(#navLogoGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">Halkuro<span class="brand-dot">.</span></span>
+        <span class="brand-tag">STUDIO</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#game">Play Game</a>
+        <a href="#about">About</a>
+        <a href="#shorts">Shorts</a>
+        <a href="#process">How It's Made</a>
+        <a href="#specs">Specs</a>
+        <a href="#idea">Pitch Idea</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://www.youtube.com/@Halkuro" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <span>Watch Channel</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#game">Play Halkuro Game</a>
+      <a href="#about">About</a>
+      <a href="#shorts">Shorts Library</a>
+      <a href="#process">How It's Made</a>
+      <a href="#specs">Production Specs</a>
+      <a href="#idea">Pitch an Idea</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://www.youtube.com/@Halkuro" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch @Halkuro on YouTube</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>HALKURO MEDIA · @HALKURO</span>
+          </div>
+
+          <h1 class="hero-title">
+            Animated stories <span class="gradient-text">engineered to hook</span> in the first second.
+          </h1>
+
+          <p class="hero-subtitle">
+            Welcome to the official digital headquarters for <strong>Halkuro</strong>. We turn relatable school chaos, family twists, bizarre true history, and Roblox storytelling into punchy vertical shorts built with a repeatable studio pipeline.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#game" class="btn btn-primary btn-lg">
+              <span>Play Halkuro Game</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"></polygon>
+              </svg>
+            </a>
+            <a href="#shorts" class="btn btn-secondary btn-lg">
+              <span>Explore Shorts</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+              <span>Original Vertical Shorts</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+              <span>Voice-First Audio Balance</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>Privacy-First Creator Brand</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Software-style Studio Console Preview -->
+        <div class="hero-visual reveal">
+          <div class="studio-console" role="region" aria-label="Halkuro production pipeline console preview">
+            <div class="console-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="console-title">halkuro-pipeline / short_engine.proj</span>
+              <span class="console-badge">9:16 VERTICAL</span>
+            </div>
+
+            <div class="console-body">
+              <div class="console-stage">
+                <div class="phone-preview">
+                  <div class="phone-screen">
+                    <div class="screen-badge">NOW BUILDING</div>
+                    <div class="screen-art">
+                      <div class="art-circle"></div>
+                      <div class="art-bolt" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(34,211,238,0.22)"></polygon>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="screen-caption" id="consoleCaption">“Wait… he cheated by actually studying?!”</div>
+                    <div class="screen-meta">
+                      <span id="consoleSeries">School &amp; Exams</span>
+                      <span>@Halkuro</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="console-readout">
+                  <div class="readout-card">
+                    <span class="readout-label">PIPELINE STATE</span>
+                    <span class="readout-value"><span class="live-dot"></span> Ready to Publish</span>
+                  </div>
+                  <div class="readout-card">
+                    <span class="readout-label">AUDIO TARGET</span>
+                    <span class="readout-value mono">VO 100% · Bed 50%</span>
+                  </div>
+                  <div class="readout-card">
+                    <span class="readout-label">FORMAT SPEC</span>
+                    <span class="readout-value mono">1080 × 1920 · MP4</span>
+                  </div>
+                  <div class="readout-card">
+                    <span class="readout-label">HOOK WINDOW</span>
+                    <span class="readout-value mono">&lt; 2.0s Cold Open</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-panel" aria-hidden="true">
+                <div class="timeline-header">
+                  <span>MASTER TIMELINE</span>
+                  <span class="mono" id="timelineTime">00:00 → 00:58</span>
+                </div>
+                <div class="track-row">
+                  <span class="track-name">SCRIPT</span>
+                  <div class="track-bar"><span class="clip clip-violet" style="width: 100%;">Hook · Setup · Escalation · Twist</span></div>
+                </div>
+                <div class="track-row">
+                  <span class="track-name">VOICE</span>
+                  <div class="track-bar"><span class="clip clip-cyan" style="width: 92%; left: 2%;">Clean Narration Track (0 dB Lead)</span></div>
+                </div>
+                <div class="track-row">
+                  <span class="track-name">ANIM</span>
+                  <div class="track-bar">
+                    <span class="clip clip-blue" style="width: 28%; left: 0%;">Scene 1</span>
+                    <span class="clip clip-blue" style="width: 34%; left: 30%;">Scene 2</span>
+                    <span class="clip clip-blue" style="width: 32%; left: 66%;">Punchline</span>
+                  </div>
+                </div>
+                <div class="track-row">
+                  <span class="track-name">SFX / BGM</span>
+                  <div class="track-bar"><span class="clip clip-amber" style="width: 96%; left: 2%;">Ducked -6 dB Under Voice</span></div>
+                </div>
+                <div class="playhead"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Ribbon -->
+    <section class="metrics-section" aria-label="Channel snapshot metrics">
+      <div class="container">
+        <div class="metrics-grid reveal">
+          <div class="metric-card">
+            <span class="metric-num" data-count="228" data-suffix="+">228+</span>
+            <span class="metric-label">Community Subscribers</span>
+            <span class="metric-note">Live @Halkuro snapshot</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num" data-count="57" data-suffix="+">57+</span>
+            <span class="metric-label">Published Videos</span>
+            <span class="metric-note">Animated &amp; Roblox shorts</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num" data-count="201" data-suffix="K+">201K+</span>
+            <span class="metric-label">Total Channel Views</span>
+            <span class="metric-note">Since August 2026</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num" data-count="1" data-suffix=" Game">1 Game</span>
+            <span class="metric-label">Playable Shorts Rush</span>
+            <span class="metric-note">Built right into this site</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playable Game Arcade -->
+    <section class="section section-tinted" id="game">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">PLAYABLE MINI-GAME · FOR ENTERTAINMENT</span>
+          <h2 class="section-title">Halkuro: <span class="gradient-text">Shorts Rush</span></h2>
+          <p class="section-desc">
+            Play as the monochrome <strong>@Halkuro</strong> avatar straight from your YouTube profile pic! Dodge Mom Phone Checks, Pop Quizzes, Locked Doors &amp; Grandpa’s Bag—grab A+ grades, unleash <strong>Sigma Dash</strong>, and flex your high score in the comments.
+          </p>
+        </div>
+
+        <div class="game-cabinet glass-card reveal" id="gameCabinet">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <div class="hud-pill"><span class="hud-lbl">SCORE</span><strong class="mono" id="gameScore">0</strong></div>
+              <div class="hud-pill"><span class="hud-lbl">BEST</span><strong class="mono" id="gameBest">0</strong></div>
+              <div class="hud-pill"><span class="hud-lbl">COMBO</span><strong class="mono hud-accent" id="gameCombo">x1</strong></div>
+              <div class="hud-pill hud-zone"><span class="hud-lbl">ZONE</span><strong id="gameZone">School Hallway</strong></div>
+            </div>
+
+            <div class="hud-right">
+              <div class="dash-meter" title="Fill by grabbing views &amp; A+ grades, then press Shift or tap Dash!">
+                <div class="dash-meta">
+                  <span>SIGMA DASH</span>
+                  <span class="mono" id="gameDashReady">55%</span>
+                </div>
+                <div class="dash-track"><div class="dash-fill" id="gameDashFill" style="width: 55%;"></div></div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm game-util-btn" id="gameMuteBtn" aria-pressed="true">SFX: ON</button>
+              <button type="button" class="btn btn-secondary btn-sm game-util-btn" id="gameFullscreenBtn" title="Toggle Fullscreen">⛶</button>
+            </div>
+          </div>
+
+          <div class="game-stage-wrap">
+            <canvas id="halkuroGameCanvas" width="960" height="500" aria-label="Halkuro Shorts Rush playable arcade game"></canvas>
+
+            <!-- Start Overlay -->
+            <div class="game-overlay" id="gameStartOverlay">
+              <div class="overlay-card">
+                <canvas class="avatar-preview-ring" id="gameAvatarPreview" width="120" height="120" aria-label="Halkuro avatar preview"></canvas>
+                <h3>HALKURO: SHORTS RUSH</h3>
+                <p>Jump over Pop Quizzes, duck under Mom Checks, collect A+ grades &amp; smash chaos with <strong>Sigma Dash</strong>.</p>
+                <div class="controls-legend">
+                  <span><kbd>Space</kbd> / <kbd>↑</kbd> / Tap = Jump ×2</span>
+                  <span><kbd>↓</kbd> / <kbd>S</kbd> = Duck / Fast-Fall</span>
+                  <span><kbd>Shift</kbd> / <kbd>D</kbd> = Sigma Dash</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-lg" id="gameStartBtn">▶ Start Playing</button>
+              </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div class="game-overlay hidden" id="gameOverOverlay">
+              <div class="overlay-card">
+                <span class="new-best-badge hidden" id="newBestBadge">🏆 NEW HIGH SCORE!</span>
+                <h3>RUN ENDED</h3>
+                <p class="death-line" id="gameDeathLine">Mom caught you hiding your phone!</p>
+                <div class="over-stats">
+                  <div><span class="hud-lbl">SCORE</span><strong class="mono" id="finalScore">0</strong></div>
+                  <div><span class="hud-lbl">BEST</span><strong class="mono" id="finalBest">0</strong></div>
+                  <div><span class="hud-lbl">RANK</span><strong id="finalRank">First Draft</strong></div>
+                </div>
+                <div class="over-actions">
+                  <button type="button" class="btn btn-primary" id="gameRestartBtn">↻ Play Again</button>
+                  <button type="button" class="btn btn-secondary" id="gameShareBtn">Copy Score to Flex</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-touch-bar" aria-label="On-screen game controls">
+            <button type="button" class="touch-btn" id="touchDuckBtn">▼ DUCK</button>
+            <button type="button" class="touch-btn touch-dash" id="touchDashBtn">⚡ DASH</button>
+            <button type="button" class="touch-btn touch-jump" id="touchJumpBtn">▲ JUMP</button>
+          </div>
+          <p class="game-disclaimer">Just for fun &amp; entertainment—scores save locally in your browser only. Works smoothly on desktop &amp; mobile!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Studio Philosophy -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">ABOUT THE STUDIO</span>
+          <h2 class="section-title">Built like software. <span class="gradient-text">Told like comedy.</span></h2>
+          <p class="section-desc">
+            Halkuro treats short-form storytelling like a precision product—every second earns its place, every punchline lands on beat, and every release raises the bar.
+          </p>
+        </div>
+
+        <div class="bento-3 reveal">
+          <article class="glass-card feature-card">
+            <div class="feature-icon icon-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <h3>Hook-First Architecture</h3>
+            <p>No slow intros or filler. Each short opens directly inside the conflict or funniest question so viewers instantly know why they should keep watching.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </div>
+            <h3>Character-Driven Comedy</h3>
+            <p>Whether it’s outsmarting a strict exam, surprising Mom, or retelling absurd real-world history, stories are scripted with clean escalation and snappy twists.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Privacy-First Identity</h3>
+            <p>The studio operates publicly under the <strong>Halkuro</strong> brand and <code>@Halkuro</code> handle. Personal creator details are intentionally kept private for digital safety.</p>
+          </article>
+        </div>
+
+        <div class="founder-strip glass-card reveal">
+          <div class="founder-avatar founder-avatar-svg" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="58" height="58">
+              <rect width="80" height="80" rx="16" fill="#000"/>
+              <path d="M16 80 Q18 58 40 58 Q62 58 64 80Z" fill="#0c0d11" stroke="#fff" stroke-width="2"/>
+              <path d="M35 60 L34 78 M45 60 L46 78" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 35 L11 26 L21 23 L17 13 L29 17 L34 9 L42 15 L51 10 L54 19 L65 16 L60 26 L68 32 L58 37Z" fill="#090a0d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="24" y="25" width="32" height="30" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+              <rect x="25" y="34" width="14" height="9" rx="1.5" fill="#050507" stroke="#e5e7eb" stroke-width="1.2"/>
+              <rect x="42" y="34" width="14" height="9" rx="1.5" fill="#050507" stroke="#e5e7eb" stroke-width="1.2"/>
+              <path d="M36 49 Q42 52 46 47" stroke="#090a0d" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M22 33 L25 22 L37 16 L51 17 L60 27 L55 31 L50 24 L45 33 L41 24 L35 32 L30 24 L25 32Z" fill="#08080a" stroke="#f1f5f9" stroke-width="1.6"/>
+              <path d="M62 32 L72 27 L73 30 L63 34Z M63 40 L74 42 L72 45 L62 42Z" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="founder-info">
+            <div class="founder-name-row">
+              <strong>Founded &amp; Directed by Halkuro</strong>
+              <span class="verified-chip">Handle-Only Verified</span>
+            </div>
+            <p>
+              Independent creator behind <strong>@Halkuro</strong>—handling story ideation, scripting, comedic pacing, visual direction, and audio polish. Personal real name is omitted here on purpose so the public site stays secure while keeping the studio identity unmistakable.
+            </p>
+          </div>
+          <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>Visit Shorts</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Shorts Library -->
+    <section class="section" id="shorts">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">CONTENT CATALOG</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Halkuro Shorts</span></h2>
+          <p class="section-desc">
+            Browse real titles and series pillars from the channel. Filter by category, search by topic, or click any card for story details and direct viewing on YouTube.
+          </p>
+        </div>
+
+        <div class="catalog-controls reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter shorts by series">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="school" role="tab" aria-selected="false">School &amp; Exams</button>
+            <button class="filter-btn" type="button" data-filter="family" role="tab" aria-selected="false">Family Chaos</button>
+            <button class="filter-btn" type="button" data-filter="history" role="tab" aria-selected="false">Wild History</button>
+            <button class="filter-btn" type="button" data-filter="roblox" role="tab" aria-selected="false">Roblox Stories</button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="shortSearch" placeholder="Search shorts (e.g. exam, mom, rats)..." aria-label="Search Halkuro shorts" />
+          </div>
+        </div>
+
+        <div class="shorts-grid reveal" id="shortsGrid" aria-live="polite"></div>
+
+        <div class="empty-state hidden" id="shortsEmpty">
+          <p>No shorts matched your filter. Try clearing the search or choosing <strong>All</strong>.</p>
+          <button class="btn btn-secondary btn-sm" id="resetFilterBtn" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How I Make Videos — Interactive Production Pipeline -->
+    <section class="section section-tinted" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">PRODUCTION ENGINEERING</span>
+          <h2 class="section-title">How every <span class="gradient-text">Halkuro video</span> gets made.</h2>
+          <p class="section-desc">
+            From a raw 1-sentence spark to a polished vertical MP4 ready for the Shorts feed. Click through all 6 stages to inspect the exact workflow.
+          </p>
+        </div>
+
+        <div class="pipeline-steps reveal" role="tablist" aria-label="Video production stages" id="pipelineTabs">
+          <button class="step-tab active" type="button" data-step="0" role="tab" aria-selected="true">
+            <span class="step-index">01</span>
+            <span class="step-name">Concept &amp; Hook</span>
+          </button>
+          <button class="step-tab" type="button" data-step="1" role="tab" aria-selected="false">
+            <span class="step-index">02</span>
+            <span class="step-name">Script &amp; Beats</span>
+          </button>
+          <button class="step-tab" type="button" data-step="2" role="tab" aria-selected="false">
+            <span class="step-index">03</span>
+            <span class="step-name">Voiceover</span>
+          </button>
+          <button class="step-tab" type="button" data-step="3" role="tab" aria-selected="false">
+            <span class="step-index">04</span>
+            <span class="step-name">Animation</span>
+          </button>
+          <button class="step-tab" type="button" data-step="4" role="tab" aria-selected="false">
+            <span class="step-index">05</span>
+            <span class="step-name">Audio Mix</span>
+          </button>
+          <button class="step-tab" type="button" data-step="5" role="tab" aria-selected="false">
+            <span class="step-index">06</span>
+            <span class="step-name">QA &amp; Export</span>
+          </button>
+        </div>
+
+        <div class="pipeline-panel glass-card reveal" id="pipelinePanel" role="tabpanel" aria-live="polite">
+          <div class="pipeline-main">
+            <div class="pipeline-badge-row">
+              <span class="stage-pill" id="stagePill">STAGE 01 OF 06</span>
+              <span class="stage-time mono" id="stageRole">IDEATION &amp; VALIDATION</span>
+            </div>
+            <h3 id="stageTitle">Concept &amp; Hook Discovery</h3>
+            <p id="stageDesc">Every video starts with a batch of curiosity-driven premises—weird true history, school survival jokes, family plot twists, or Roblox moments. Only ideas that can explain their stakes in under two seconds pass into production.</p>
+
+            <div class="stage-progress-wrap">
+              <div class="stage-progress-meta">
+                <span>Workflow Weight</span>
+                <span class="mono" id="stageEffort">15% of total effort</span>
+              </div>
+              <div class="stage-progress-track">
+                <div class="stage-progress-fill" id="stageProgressFill" style="width: 15%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pipeline-side">
+            <div class="side-block">
+              <h4>What Happens Behind the Scenes</h4>
+              <ul id="stageChecklist"></ul>
+            </div>
+            <div class="side-block deliverable-box">
+              <span class="deliverable-label">OUTPUT ARTIFACT</span>
+              <strong id="stageArtifact">Approved 1-line hook + twist premise</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Audio Mix Deck -->
+        <div class="mixer-card glass-card reveal">
+          <div class="mixer-copy">
+            <span class="section-kicker">SIGNATURE AUDIO RULE</span>
+            <h3>Voice-First Sound Balancing</h3>
+            <p>
+              Great comedy fails if viewers can’t hear the punchline. Halkuro shorts keep background music and sound effects balanced at roughly <strong>half the voiceover level</strong> so narration stays crystal clear while SFX still hit hard on screen.
+            </p>
+            <div class="preset-buttons" role="group" aria-label="Audio mix presets">
+              <button class="preset-btn active" type="button" data-preset="dialogue">Dialogue Lead</button>
+              <button class="preset-btn" type="button" data-preset="comedy">Punchline Beat</button>
+              <button class="preset-btn" type="button" data-preset="action">History / Tension</button>
+            </div>
+          </div>
+
+          <div class="mixer-meters" aria-live="polite">
+            <div class="meter-row">
+              <div class="meter-label"><span>Voiceover (Lead)</span><span class="mono" id="voVal">100%</span></div>
+              <div class="meter-bar"><div class="meter-fill fill-cyan" id="voBar" style="width: 100%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>Music Bed</span><span class="mono" id="bgmVal">45%</span></div>
+              <div class="meter-bar"><div class="meter-fill fill-violet" id="bgmBar" style="width: 45%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>SFX Accents</span><span class="mono" id="sfxVal">50%</span></div>
+              <div class="meter-bar"><div class="meter-fill fill-amber" id="sfxBar" style="width: 50%;"></div></div>
+            </div>
+            <div class="meter-note mono" id="mixNote">Preset: Balanced narration clarity · bed ducked cleanly below dialogue.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Specs Bento -->
+    <section class="section" id="specs">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">TECHNICAL STANDARDS</span>
+          <h2 class="section-title">Channel <span class="gradient-text">Spec Sheet</span></h2>
+          <p class="section-desc">
+            Consistent standards keep every upload sharp on phones, fast to comprehend, and unmistakable in the feed.
+          </p>
+        </div>
+
+        <div class="specs-grid reveal">
+          <div class="spec-card glass-card">
+            <span class="spec-label">ASPECT &amp; DELIVERY</span>
+            <strong class="spec-val">9:16 Vertical MP4</strong>
+            <p>Framed intentionally for mobile screens so captions, faces, and visual gags never collide with platform UI.</p>
+          </div>
+          <div class="spec-card glass-card">
+            <span class="spec-label">STORY STRUCTURE</span>
+            <strong class="spec-val">Hook → Twist</strong>
+            <p>Fast setup, escalating chaos, and a crisp payoff—no awkward pauses or drawn-out outros.</p>
+          </div>
+          <div class="spec-card glass-card">
+            <span class="spec-label">AUDIO TARGET</span>
+            <strong class="spec-val">VO 100% / FX ~50%</strong>
+            <p>Every syllable of narration stays upfront while music and comedic SFX reinforce the mood.</p>
+          </div>
+          <div class="spec-card glass-card">
+            <span class="spec-label">CORE PILLARS</span>
+            <strong class="spec-val">4 Distinct Series</strong>
+            <p>School &amp; Exams, Family Chaos, Wild True History, and Roblox storytelling shorts.</p>
+          </div>
+          <div class="spec-card glass-card">
+            <span class="spec-label">AUDIENCE SAFETY</span>
+            <strong class="spec-val">Zero-Tracker Site</strong>
+            <p>This website uses zero analytics cookies, zero external ad scripts, and stores only your light/dark theme preference locally.</p>
+          </div>
+          <div class="spec-card glass-card">
+            <span class="spec-label">CREATOR PRIVACY</span>
+            <strong class="spec-val">Handle-Only Brand</strong>
+            <p>Operates cleanly as <code>@Halkuro</code>—protecting the creator’s personal identity while building a recognizable studio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section section-tinted" id="roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">STUDIO ROADMAP</span>
+          <h2 class="section-title">What’s shipping <span class="gradient-text">next.</span></h2>
+          <p class="section-desc">
+            Halkuro is evolving beyond a single video feed into an interactive creative hub.
+          </p>
+        </div>
+
+        <div class="roadmap-grid reveal">
+          <div class="roadmap-card glass-card shipped">
+            <div class="rm-top">
+              <span class="rm-ver mono">v1.0</span>
+              <span class="rm-status status-done">LIVE</span>
+            </div>
+            <h3>Shorts Foundation</h3>
+            <p>57+ published videos and 201K+ views across school comedy, family chaos, wild history, and Roblox stories.</p>
+          </div>
+
+          <div class="roadmap-card glass-card shipped">
+            <div class="rm-top">
+              <span class="rm-ver mono">v1.5</span>
+              <span class="rm-status status-done">LIVE</span>
+            </div>
+            <h3>Official Studio Hub</h3>
+            <p>Zero-bloat web headquarters with the interactive pipeline explorer, filterable shorts library, and fan idea builder.</p>
+          </div>
+
+          <div class="roadmap-card glass-card active-phase">
+            <div class="rm-top">
+              <span class="rm-ver mono">v2.0</span>
+              <span class="rm-status status-done">LIVE</span>
+            </div>
+            <h3>Halkuro: Shorts Rush Game</h3>
+            <p>Playable browser arcade game starring the monochrome <strong>@Halkuro</strong> avatar—ready to link straight in your video descriptions!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Idea Pitch / Collab Builder -->
+    <section class="section" id="idea">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">FAN &amp; COLLAB DESK</span>
+          <h2 class="section-title">Pitch the next <span class="gradient-text">Halkuro short.</span></h2>
+          <p class="section-desc">
+            Have a ridiculous school moment, weird history fact, or Roblox story twist? Draft a clean pitch card below and copy it to share in a YouTube comment or message.
+          </p>
+        </div>
+
+        <div class="pitch-layout reveal">
+          <form class="glass-card pitch-form" id="pitchForm" novalidate>
+            <div class="form-group">
+              <label for="pitchSeries">Series Category</label>
+              <select id="pitchSeries" name="series">
+                <option value="School & Exams">School &amp; Exams</option>
+                <option value="Family Chaos">Family Chaos</option>
+                <option value="Wild History">Wild History</option>
+                <option value="Roblox Stories">Roblox Stories</option>
+                <option value="Brand / Collab">Brand / Collab</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pitchTitle">One-Line Hook / Title</label>
+              <input type="text" id="pitchTitle" name="title" maxlength="80" placeholder="e.g. When the Teacher Accidentally Shares Her Screen" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pitchTwist">The Funny Twist or Ending</label>
+              <textarea id="pitchTwist" name="twist" rows="3" maxlength="300" placeholder="Describe what flips the situation upside down in the last 5 seconds..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="pitchHandle">Your Display Name or @Handle (optional)</label>
+              <input type="text" id="pitchHandle" name="handle" maxlength="40" placeholder="e.g. @CoolViewer" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Generate Pitch Card</button>
+              <button type="button" class="btn btn-secondary" id="samplePitchBtn">Load Example</button>
+            </div>
+            <p class="form-privacy-note">
+              Client-side only: nothing is uploaded or tracked. Your draft stays inside your browser until you copy it.
+            </p>
+          </form>
+
+          <div class="glass-card pitch-output" aria-live="polite">
+            <div class="output-header">
+              <span class="mono">PITCH_PREVIEW.TXT</span>
+              <span class="output-status" id="pitchStatus">READY</span>
+            </div>
+            <pre class="pitch-preview" id="pitchPreview">Fill out the form (or click "Load Example") to generate a formatted story brief ready for @Halkuro.</pre>
+            <div class="output-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="copyPitchBtn" disabled>Copy Pitch</button>
+              <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open @Halkuro Shorts</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tinted" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header reveal">
+          <span class="section-kicker">FREQUENT QUESTIONS</span>
+          <h2 class="section-title">Quick <span class="gradient-text">answers.</span></h2>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>What kind of videos does Halkuro make?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Halkuro focuses on fast-paced vertical animated shorts covering relatable school and exam comedy, hilarious family moments, unbelievable real history stories, and Roblox-themed storytelling.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How are Halkuro videos actually produced?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Every short runs through a 6-stage pipeline: hook ideation, tight beat-by-beat scripting, crisp voiceover recording, animated scene staging, voice-first audio mixing (music and SFX kept cleanly below dialogue), and final mobile-safe vertical export.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Why isn’t the creator’s personal real name shown on this site?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Digital security comes first. Because Halkuro publishes publicly under the <code>@Halkuro</code> brand handle without disclosing private personal details, this website intentionally keeps personal identity private. You can always add a chosen public alias anytime.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Can viewers submit video ideas?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes! Use the Pitch Desk above to format a hook and twist, copy it with one click, and drop it in the comments on any video at <code>@Halkuro</code>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Is there a Halkuro game I can play?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes! Scroll up to <a href="#game" style="color: var(--cyan); text-decoration: underline;">Halkuro: Shorts Rush</a> to play as the monochrome @Halkuro avatar on PC or mobile—dodge Mom Checks &amp; Pop Quizzes, unlock Sigma Dash, and copy your high score into the YouTube comments!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <span class="section-kicker">JOIN @HALKURO</span>
+          <h2>Ready for your next 60-second laugh?</h2>
+          <p>Watch animated comedy, wild history twists, and Roblox shorts directly on the official YouTube channel.</p>
+          <div class="cta-buttons">
+            <a href="https://www.youtube.com/@Halkuro" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <span>Subscribe on YouTube</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+            </a>
+            <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Browse All Shorts</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24">
+              <rect x="4" y="4" width="56" height="56" rx="14" fill="rgba(124,92,255,0.14)" stroke="#8b6dff" stroke-width="3.5" />
+              <path d="M19 19v26M19 32h14M33 19v8M33 27l12 5-12 5v8" fill="none" stroke="#22d3ee" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">Halkuro<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">Digital storytelling studio behind <strong>@Halkuro</strong>. Engineered for punchy animated comedy, wild history, and Roblox shorts.</p>
+        <span class="footer-chip">Zero trackers · Privacy-first static build</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#about">About Studio</a>
+        <a href="#shorts">Featured Shorts</a>
+        <a href="#process">How It’s Made</a>
+        <a href="#specs">Spec Sheet</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Series</h4>
+        <a href="#shorts" data-jump-filter="school">School &amp; Exams</a>
+        <a href="#shorts" data-jump-filter="family">Family Chaos</a>
+        <a href="#shorts" data-jump-filter="history">Wild History</a>
+        <a href="#shorts" data-jump-filter="roblox">Roblox Stories</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Channel</h4>
+        <a href="https://www.youtube.com/@Halkuro" target="_blank" rel="noopener noreferrer">YouTube Home</a>
+        <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer">Shorts Feed</a>
+        <a href="#idea">Pitch an Idea</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Halkuro Studio (@Halkuro). All rights reserved.</span>
+      <span class="mono">BUILD: VANILLA HTML · CSS · JS</span>
+    </div>
+  </footer>
+
+  <!-- Short Detail Modal -->
+  <div class="modal-backdrop" id="shortModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close detail window">&times;</button>
+      <div class="modal-banner" id="modalBanner">
+        <span class="modal-category" id="modalCategory">Series</span>
+        <span class="modal-icon" id="modalIcon" aria-hidden="true"></span>
+      </div>
+      <div class="modal-content">
+        <h3 id="modalTitle">Short Title</h3>
+        <p id="modalDesc"></p>
+        <div class="modal-specs">
+          <div><span class="spec-label">FORMAT</span><strong>9:16 Vertical Short</strong></div>
+          <div><span class="spec-label">AUDIO</span><strong>Voice-First Mix</strong></div>
+          <div><span class="spec-label">CHANNEL</span><strong>@Halkuro</strong></div>
+        </div>
+        <div class="modal-actions">
+          <a href="https://www.youtube.com/@Halkuro/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch on @Halkuro Shorts</a>
+          <button type="button" class="btn btn-secondary" id="modalCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
