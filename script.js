@@ -227,16 +227,25 @@
     showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
+  const STORAGE_THEME = "halkuro_theme";
+  const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
   /* Theme Toggle */
   const rootEl = document.documentElement;
-  const savedTheme = localStorage.getItem("halkuro_theme");
+  const themeMeta = $('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    rootEl.setAttribute("data-theme", theme);
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f6f7fb" : "#090a0f");
+  }
+  const savedTheme = safeGet(STORAGE_THEME);
   if (savedTheme === "light" || savedTheme === "dark") {
-    rootEl.setAttribute("data-theme", savedTheme);
+    applyTheme(savedTheme);
   }
   $("#themeToggle")?.addEventListener("click", () => {
     const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    rootEl.setAttribute("data-theme", next);
-    localStorage.setItem("halkuro_theme", next);
+    applyTheme(next);
+    safeSet(STORAGE_THEME, next);
     showToast(next === "dark" ? "Studio Dark enabled" : "Studio Light enabled");
   });
 
@@ -268,6 +277,13 @@
       mobileBtn.setAttribute("aria-expanded", "false");
       mobileDrawer.setAttribute("aria-hidden", "true");
     });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileDrawer?.classList.contains("open")) {
+      mobileDrawer.classList.remove("open");
+      mobileBtn?.setAttribute("aria-expanded", "false");
+      mobileDrawer.setAttribute("aria-hidden", "true");
+    }
   });
 
   /* Scroll Reveal Observer */
@@ -331,16 +347,50 @@
     }, 220);
   }, 3600);
 
-  /* Shorts Catalog Render + Filter + Search + Modal */
+  /* Shorts Catalog Render + Auto-Sync + Safe DOM Builder + Filter + Modal */
+  const DEFAULT_SHORTS_URL = "https://www.youtube.com/@Halkuro/shorts";
+  let catalogItems = [...SHORTS_DATA];
   const shortsGrid = $("#shortsGrid");
   const shortsEmpty = $("#shortsEmpty");
   const shortSearch = $("#shortSearch");
+  const syncTextEl = $("#shortsSyncText");
   let activeFilter = "all";
+
+  function safeYouTubeUrl(url) {
+    if (typeof url !== "string") return DEFAULT_SHORTS_URL;
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "https:" && (parsed.hostname === "www.youtube.com" || parsed.hostname === "youtube.com" || parsed.hostname === "youtu.be")) {
+        return parsed.href;
+      }
+    } catch {}
+    return DEFAULT_SHORTS_URL;
+  }
+
+  function classifySeries(title) {
+    const t = String(title || "").toLowerCase();
+    if (/exam|test|grade|school|class|teacher|professor|homework|study|doc/.test(t)) {
+      return { series: "school", seriesLabel: "School & Exams", emoji: "📝" };
+    }
+    if (/mom|dad|grandma|grandpa|family|house|brother|sister|phone|parent|home|kidnapper/.test(t)) {
+      return { series: "family", seriesLabel: "Family Chaos", emoji: "😂" };
+    }
+    if (/history|hitler|rats|tree|arrested|lawyer|war|king|empire|ancient|true story/.test(t)) {
+      return { series: "history", seriesLabel: "Wild History", emoji: "⚖️" };
+    }
+    return { series: "roblox", seriesLabel: "Roblox Stories", emoji: "🎮" };
+  }
+
+  function formatSyncDate(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return null;
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  }
 
   function renderShorts() {
     if (!shortsGrid) return;
     const query = (shortSearch?.value || "").trim().toLowerCase();
-    const filtered = SHORTS_DATA.filter((item) => {
+    const filtered = catalogItems.filter((item) => {
       const matchCat = activeFilter === "all" || item.series === activeFilter;
       const matchQ =
         !query ||
@@ -353,32 +403,113 @@
     shortsGrid.innerHTML = "";
     shortsEmpty?.classList.toggle("hidden", filtered.length > 0);
 
+    const frag = document.createDocumentFragment();
     filtered.forEach((item) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "short-card";
-      card.innerHTML = `
-        <div class="short-thumb thumb-${item.series}">
-          <div class="thumb-top">
-            <span class="thumb-tag">${item.seriesLabel.toUpperCase()}</span>
-            <span class="thumb-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
-            </span>
-          </div>
-          <span class="thumb-emoji" aria-hidden="true">${item.emoji}</span>
-        </div>
-        <div class="short-body">
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-          <div class="short-foot">
-            <span>@Halkuro Short</span>
-            <span>Details →</span>
-          </div>
-        </div>
-      `;
+
+      const thumb = document.createElement("div");
+      const allowedSeries = ["school", "family", "history", "roblox"].includes(item.series) ? item.series : "roblox";
+      thumb.className = `short-thumb thumb-${allowedSeries}`;
+
+      const thumbTop = document.createElement("div");
+      thumbTop.className = "thumb-top";
+
+      const tag = document.createElement("span");
+      tag.className = "thumb-tag";
+      tag.textContent = item.seriesLabel.toUpperCase();
+
+      const play = document.createElement("span");
+      play.className = "thumb-play";
+      play.setAttribute("aria-hidden", "true");
+      play.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>';
+
+      thumbTop.append(tag, play);
+
+      const emoji = document.createElement("span");
+      emoji.className = "thumb-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = item.emoji || "🎬";
+
+      thumb.append(thumbTop, emoji);
+
+      const body = document.createElement("div");
+      body.className = "short-body";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+
+      const p = document.createElement("p");
+      p.textContent = item.desc;
+
+      const foot = document.createElement("div");
+      foot.className = "short-foot";
+      const fLeft = document.createElement("span");
+      fLeft.textContent = item.published ? `Published ${item.published}` : "@Halkuro Short";
+      const fRight = document.createElement("span");
+      fRight.textContent = "Details →";
+      foot.append(fLeft, fRight);
+
+      body.append(h3, p, foot);
+      card.append(thumb, body);
       card.addEventListener("click", () => openModal(item));
-      shortsGrid.appendChild(card);
+      frag.appendChild(card);
     });
+    shortsGrid.appendChild(frag);
+  }
+
+  async function loadAutoSyncedShorts() {
+    if (location.protocol === "file:") return;
+    try {
+      const res = await fetch("./shorts-data.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data.items) || !data.items.length) return;
+
+      const seen = new Set();
+      const synced = data.items
+        .filter((it) => it && typeof it.title === "string" && it.title.trim())
+        .map((it) => {
+          const meta = classifySeries(it.title);
+          const niceDate = formatSyncDate(it.publishedAt);
+          return {
+            title: it.title.trim(),
+            series: meta.series,
+            seriesLabel: meta.seriesLabel,
+            emoji: meta.emoji,
+            desc: (it.summary && String(it.summary).trim()) || "Latest upload automatically synced from the official @Halkuro YouTube channel.",
+            url: safeYouTubeUrl(it.url),
+            published: niceDate
+          };
+        })
+        .filter((it) => {
+          const key = it.title.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+      if (synced.length) {
+        // Keep up to 12 items: newest auto-synced first, filled with curated classics
+        const merged = [...synced];
+        SHORTS_DATA.forEach((classic) => {
+          if (merged.length < 12 && !seen.has(classic.title.toLowerCase())) {
+            merged.push(classic);
+          }
+        });
+        catalogItems = merged.slice(0, 12);
+        renderShorts();
+        if (syncTextEl) {
+          const updated = formatSyncDate(data.updatedAt);
+          syncTextEl.textContent = updated
+            ? `Auto-synced from @Halkuro · Updated ${updated}`
+            : "Auto-synced from @Halkuro YouTube feed";
+        }
+      }
+    } catch {
+      /* Gracefully keep built-in catalog when offline */
+    }
   }
 
   function setFilter(filter) {
@@ -403,17 +534,21 @@
     setFilter("all");
   });
   renderShorts();
+  loadAutoSyncedShorts();
 
   /* Short Modal */
   const modal = $("#shortModal");
   function openModal(item) {
     if (!modal) return;
+    const allowedSeries = ["school", "family", "history", "roblox"].includes(item.series) ? item.series : "roblox";
     const banner = $("#modalBanner");
-    banner.className = `modal-banner thumb-${item.series}`;
+    banner.className = `modal-banner thumb-${allowedSeries}`;
     $("#modalCategory").textContent = item.seriesLabel.toUpperCase();
-    $("#modalIcon").textContent = item.emoji;
+    $("#modalIcon").textContent = item.emoji || "🎬";
     $("#modalTitle").textContent = item.title;
     $("#modalDesc").textContent = item.desc;
+    const watchBtn = $("#modalWatchBtn");
+    if (watchBtn) watchBtn.setAttribute("href", safeYouTubeUrl(item.url));
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
