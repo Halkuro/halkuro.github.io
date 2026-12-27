@@ -23,6 +23,7 @@ jobs:
           import re
           import urllib.request
           import xml.etree.ElementTree as ET
+          import time
           from datetime import datetime, timezone
 
           CHANNEL_ID = "UCyGb_LYiDP2VOvaZ2BsiP0w"
@@ -30,8 +31,19 @@ jobs:
           OUT_FILE = "shorts-data.json"
 
           req = urllib.request.Request(FEED_URL, headers={"User-Agent": "HalkuroSiteSync/1.0"})
-          with urllib.request.urlopen(req, timeout=20) as resp:
-              xml_bytes = resp.read()
+          xml_bytes = None
+          last_err = None
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      xml_bytes = resp.read()
+                  break
+              except Exception as exc:
+                  last_err = exc
+                  if attempt < 2:
+                      time.sleep(3)
+          if xml_bytes is None:
+              raise SystemExit(f"Failed fetching YouTube feed after 3 attempts: {last_err}")
 
           ns = {
               "atom": "http://www.w3.org/2005/Atom",
@@ -49,14 +61,16 @@ jobs:
               t = re.sub(r"\s{2,}", " ", t)
               return t or raw.strip()
 
-          def clean_summary(raw):
+          def clean_summary(raw, title=""):
               if not raw:
                   return "Latest upload automatically synced from @Halkuro on YouTube."
               # Strip promo footer & URLs so card descriptions stay clean
               lines = []
               for line in raw.splitlines():
-                  low = line.lower()
+                  low = line.lower().strip()
                   if any(k in low for k in ("halkuro.github.io", "official mini-game", "drop your high score", "related keywords", "keywords:", "tags:", "subscribe")):
+                      continue
+                  if low == "description" or (title and low == title.lower().strip()):
                       continue
                   lines.append(line)
               s = " ".join(lines)
@@ -79,12 +93,13 @@ jobs:
                   continue
               vid = (vid_el.text or "").strip()
               href = (link_el.attrib.get("href") if link_el is not None else "") or f"https://www.youtube.com/watch?v={vid}"
+              cleaned_t = clean_title(title_el.text or "")
               items.append({
                   "id": vid,
-                  "title": clean_title(title_el.text or ""),
+                  "title": cleaned_t,
                   "url": href,
                   "publishedAt": (pub_el.text or "").strip() if pub_el is not None else "",
-                  "summary": clean_summary(desc_el.text if desc_el is not None else ""),
+                  "summary": clean_summary(desc_el.text if desc_el is not None else "", cleaned_t),
               })
 
           if not items:
